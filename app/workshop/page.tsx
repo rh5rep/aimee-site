@@ -4,13 +4,12 @@ import { email, SiteHeader, SiteFooter } from "../../components/site-shell";
 import { WorkshopSetup } from "./workshop-setup";
 import styles from "./workshop.module.css";
 
-const registrationUrl = process.env.NEXT_PUBLIC_WORKSHOP_REGISTRATION_URL?.trim();
 const questionUrl = `mailto:${email}?subject=${encodeURIComponent("Question about the Einstein workshops")}`;
 const workshopTime = "2–5 p.m.";
 
 export const metadata: Metadata = {
   title: "Practical AI for Research | Max + Rami",
-  description: "Hands-on research workshops on experimental planning and scientific writing, December 7 and 8 at Einstein.",
+  description: "Session notes and setup guides for the December 7–8 Practical AI for Research workshops.",
   robots: { index: false, follow: false },
 };
 
@@ -20,7 +19,7 @@ const sessions = [
     day: "Monday, December 7",
     title: "Experimental planning",
     audience: "graduate students and postdocs",
-    bring: "an experiment idea or a troubleshooting question.",
+    practice: "an experiment idea or a troubleshooting question.",
     description: "Use AI to surface assumptions and compare options. Decide what you’d check before moving forward.",
   },
   {
@@ -28,7 +27,7 @@ const sessions = [
     day: "Tuesday, December 8",
     title: "Writing and revision",
     audience: "faculty and trainees",
-    bring: "a short passage from a draft.",
+    practice: "a short passage from a draft.",
     description: "Get focused feedback and decide which edits make the argument clearer while preserving its scientific meaning.",
   },
 ];
@@ -41,21 +40,18 @@ export default function WorkshopPage() {
         <header className={styles.intro}>
           <div>
             <h1>Practical AI <em>for Research</em></h1>
-            <p className={`lede ${styles.description}`}>Two hands-on workshops at Einstein. Bring an experiment idea or a draft and practice using AI to think it through.</p>
+            <p className={`lede ${styles.description}`}>Session topics and reusable setup guides from our workshops at Einstein.</p>
             <div className={`actions ${styles.introActions}`}>
-              <a className="text-link" href="#setup">Get ready for the workshop</a>
-              <a className="text-link" href="#sessions">Find your session</a>
+              <a className="button" href="#setup">Open the setup guide</a>
+              <a className="text-link" href="#sessions">See the session topics</a>
             </div>
           </div>
           <aside className={styles.visit} id="details" aria-labelledby="details-title">
-            <h2 id="details-title">Event details</h2>
+            <h2 id="details-title">The workshops</h2>
             <dl>
               <div><dt>Dates</dt><dd>December 7–8, 2026</dd></div>
-              <div><dt>Time</dt><dd>{workshopTime} each day</dd></div>
-              <div><dt>Location</dt><dd>Einstein campus <small>Room details to come</small></dd></div>
-              <div><dt>Registration</dt><dd>{registrationUrl ? "Open" : "Link pending"}</dd></div>
+              <div><dt>Location</dt><dd>Einstein campus</dd></div>
             </dl>
-            {registrationUrl && <a className="button" href={registrationUrl}>Register for a workshop</a>}
           </aside>
         </header>
 
@@ -70,7 +66,7 @@ export default function WorkshopPage() {
                 </p>
                 <h3>{session.title}</h3>
                 <p className={styles.audience}>Designed for {session.audience}.</p>
-                <p><strong>Bring</strong> {session.bring}</p>
+                <p><strong>Try it with</strong> {session.practice}</p>
                 <p>{session.description}</p>
               </article>
             ))}
@@ -78,10 +74,10 @@ export default function WorkshopPage() {
         </section>
 
         <section className={styles.preparation} aria-labelledby="prepare-title">
-          <h2 className="section-title" id="prepare-title">What to expect</h2>
+          <h2 className="section-title" id="prepare-title">What we practiced</h2>
           <div>
-            <p>We’ll walk through an example together. Then you’ll give AI context for your own task, check what comes back, and save the instructions you’d use again.</p>
-            <p>No prior AI experience is required. Bring something you’re able to share.</p>
+            <p>We started with an example. To try the method again, give AI context for your task, check what comes back, and save the instructions you’d use next time.</p>
+            <p>Use material you’re allowed to share with the tool you choose.</p>
             <div className="actions">
               <Link className="text-link" href="/about">About Max and Rami</Link>
               <Link className="text-link" href="/work#workshops">Explore team workshops</Link>

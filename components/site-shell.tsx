@@ -3,12 +3,6 @@ import { MobileMenu, SkipLink, StickyHeader, Wordmark } from "./site-navigation"
 
 export const email = "aimee_workflows@proton.me";
 
-export function taskEmail(serviceTitle?: string) {
-  const subject = serviceTitle ? `${serviceTitle} with Max and Rami` : "Working with Max and Rami";
-  const body = "Hi Max and Rami,\n\nThe task or project we’d like help with:\n\nWho does the work and where they get stuck:\n\nWhat would make it easier for them:\n\n";
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 const navigation = [
   { href: "/work", label: "Services" },
   { href: "/demos", label: "Examples" },
@@ -53,7 +47,7 @@ export function SiteFooter() {
         <Wordmark />
         <nav aria-label="Footer navigation">
           <Link href="/work">Services</Link>
-          <Link href="/workshop">Einstein workshops</Link>
+          <Link href="/workshop">Workshop attendee resources</Link>
           <Link href="/contact">Contact</Link>
         </nav>
       </div>

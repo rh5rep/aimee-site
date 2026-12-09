@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SiteFooter, SiteHeader } from "../../components/site-shell";
-import { DraftReviewer, DraftReviewerEntry } from "./draft-reviewer";
+import { DraftReviewerEntry } from "./draft-reviewer";
 
 export const metadata: Metadata = {
   title: "Draft review | Max + Rami",
@@ -21,7 +21,7 @@ export default function ReviewPage() {
             Based on Max’s writing workshop.
           </p>
         </header>
-        <Suspense fallback={<DraftReviewer />}>
+        <Suspense fallback={<p role="status">Loading draft reviewer…</p>}>
           <DraftReviewerEntry />
         </Suspense>
         <div className="contact-strip">

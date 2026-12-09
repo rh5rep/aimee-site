@@ -40,7 +40,7 @@ export function WorkshopSetup() {
     <section className={styles.setup} id="setup" tabIndex={-1} aria-labelledby="setup-title">
       <div className={styles.setupLead}>
         <div className={styles.setupIntro}>
-          <h2 id="setup-title">Get ready for the workshop</h2>
+          <h2 id="setup-title">Workshop setup guide</h2>
           <p>Choose a desktop app and check that it can read a file from a folder on your laptop.</p>
         </div>
         <div className={styles.checklist}>
@@ -119,7 +119,7 @@ export function WorkshopSetup() {
 function CodexInstall() {
   return (
     <section className={styles.setupStep} id="workshop-install" tabIndex={-1} aria-labelledby="install-title">
-      <h3 id="install-title">Before you arrive</h3>
+      <h3 id="install-title">Install ChatGPT</h3>
       <p className={styles.accessNote}><strong>Codex is available on ChatGPT Free.</strong> If you use a work or school account, access depends on your workspace settings.</p>
       <div className={styles.platforms}>
         <div>
@@ -152,7 +152,7 @@ function CodexInstall() {
 function ClaudeInstall() {
   return (
     <section className={styles.setupStep} id="workshop-install" tabIndex={-1} aria-labelledby="install-title">
-      <h3 id="install-title">Before you arrive</h3>
+      <h3 id="install-title">Install Claude</h3>
       <p className={styles.accessNote}><strong>Claude Code requires a paid Claude plan.</strong> If you already have access through work or school, sign in to that account.</p>
       <div className={styles.platforms}>
         <div>

@@ -10,6 +10,34 @@ const brandColors = Object.fromEntries(
   ]),
 ) as CSSProperties;
 
+// Set the intro flag before the page paints, including on a hard reload.
+const homeIntroScript = `
+  (() => {
+    const key = "maxandrami:home-intro-seen";
+    try {
+      if (localStorage.getItem(key) === "1") return;
+    } catch {
+      return;
+    }
+
+    const root = document.documentElement;
+    root.setAttribute("data-play-home-intro", "");
+
+    function finishIntro(event) {
+      if (!event.target?.hasAttribute?.("data-home-intro-end")) return;
+      document.removeEventListener("animationend", finishIntro);
+      root.removeAttribute("data-play-home-intro");
+      try {
+        localStorage.setItem(key, "1");
+      } catch {
+        // Keep the intro disabled for the current page if storage becomes unavailable.
+      }
+    }
+
+    document.addEventListener("animationend", finishIntro);
+  })();
+`;
+
 export const metadata: Metadata = {
   title: "Max + Rami | AI training and implementation",
   description:
@@ -19,7 +47,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" style={brandColors}>
+    <html lang="en" style={brandColors} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: homeIntroScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

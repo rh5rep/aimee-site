@@ -7,9 +7,21 @@
   --font-display: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
   --header-offset: 69px;
+  --feature-olive: #273321;
+  --feature-gold: #f4dfa9;
+  --control-radius: 4px;
+  --tool-radius: 8px;
 }
 
 * { box-sizing: border-box; }
+
+button,
+summary,
+textarea,
+select,
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
+  border-radius: var(--control-radius);
+}
 
 html { scroll-padding-block: calc(var(--header-offset) + 16px) 24px; }
 
@@ -132,7 +144,7 @@ p + p { margin-top: 12px; }
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--control-radius);
 }
 
 .main-nav .nav-contact:hover,
@@ -154,14 +166,20 @@ p + p { margin-top: 12px; }
   min-height: 46px;
   padding: 10px 17px;
   border: 1px solid var(--accent);
-  border-radius: 2px;
+  border-radius: var(--control-radius);
   background: var(--accent);
   color: var(--white);
   font-size: .9375rem;
   font-weight: 650;
 }
 
-.button:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.button:hover,
+.button:active { border-color: var(--accent-hover); background: var(--accent-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: transform 150ms ease-out; }
+  .button:active { transform: scale(.98); }
+}
 
 .text-link {
   display: inline-flex;
@@ -208,23 +226,7 @@ p + p { margin-top: 12px; }
   letter-spacing: -.055em;
 }
 .page-intro .lede { max-width: 49ch; }
-.service-list {
-  max-width: 940px;
-  padding-bottom: clamp(36px, 6vw, 70px);
-}
-
-.work-example {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  align-items: baseline;
-  gap: 9px 32px;
-  padding-block: 25px;
-  border-top: 1px solid var(--line);
-}
-
 .section-title { font: 400 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 var(--font-display); }
-.work-examples-title { margin-bottom: 20px; }
-.service-list p { color: var(--ink-soft); }
 
 @media (max-width: 900px) {
   :root { --header-offset: 61px; }
@@ -252,7 +254,7 @@ p + p { margin-top: 12px; }
     gap: 8px;
     padding-inline: 11px;
     border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: var(--control-radius);
     cursor: pointer;
     list-style: none;
   }
@@ -293,6 +295,6 @@ p + p { margin-top: 12px; }
 }
 
 @media (max-width: 600px) {
-  .work-example { grid-template-columns: 1fr; }
+
   .footer-inner { min-height: 0; padding-block: 17px; flex-wrap: wrap; gap: 4px 20px; }
 }

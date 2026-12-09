@@ -21,19 +21,19 @@ export default function DemosPage() {
             <h1>The <em>Friday Report</em></h1>
           </div>
           <div>
-            <p className="lede">It’s 4:45 on Friday. You’re ready to close your laptop. One thing left: tell the team what got done and who’s picking up the rest on Monday.</p>
+            <p className="lede">It’s 4:45 on Friday. The team needs to know what got done and who’s picking up the rest on Monday.</p>
             <p className={styles.setup}>Here’s how we’d turn a tracker and a week of handoff notes into a first draft you can check and send.</p>
           </div>
+          <nav className={styles.exampleLinks} aria-label="Jump to an example">
+            <a className="text-link" href="#try-report">Try the report source check</a>
+            <a className="text-link" href="#draft-review">See the writing example</a>
+          </nav>
         </header>
         <div className={styles.film}>
           <WorkflowStory />
-          <section className="contact-strip" aria-labelledby="demo-contact">
-            <h2 id="demo-contact">What recurring task would you bring us?</h2>
-            <Link className="button" href="/contact?service=workflow-design">Tell us about a task</Link>
-          </section>
         </div>
 
-        <section className={styles.draftReview} id="draft-review" aria-labelledby="draft-review-title">
+        <section className={styles.draftReview} id="draft-review" aria-labelledby="draft-review-title" tabIndex={-1}>
           <header>
             <p className="meta">Writing example · Fictional numbers</p>
             <h2 id="draft-review-title">Make a claim you can back up</h2>
@@ -52,7 +52,7 @@ export default function DemosPage() {
             <div className={styles.reviewPage}>
               <h3>After</h3>
               <blockquote>
-                “In the pilot, median completion time fell from 12 to 8 minutes with the new guide.”
+                “In the pilot, median completion time fell from <mark className={styles.supported}>12 to 8 minutes</mark> with the new guide.”
               </blockquote>
               <p>
                 <strong>Why this edit</strong>
@@ -60,7 +60,11 @@ export default function DemosPage() {
               </p>
             </div>
           </div>
-          <Link className="text-link" href="/review?sample=writing#review-result-title">Open the marked-up sample</Link>
+          <Link className="text-link" href="/review?sample=writing#review-result-title">Open the sample in the draft reviewer</Link>
+        </section>
+        <section className={`contact-strip ${styles.contact}`} aria-labelledby="demo-contact">
+          <h2 id="demo-contact">Have a task your team could work through together?</h2>
+          <Link className="button" href="/work#workshops">Explore team workshops</Link>
         </section>
       </main>
       <SiteFooter />

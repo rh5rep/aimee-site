@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState, type ToggleEvent } from "react";
 import { firstFriday, nextFriday, reportFollowUp, reportStatus } from "./report-example";
 import styles from "./report-walkthrough.module.css";
@@ -65,6 +66,9 @@ export function ReportWalkthrough({ onSourceOpen }: { onSourceOpen: () => void }
           </div>
         </details>
       </div>
+      <Link className={`text-link ${styles.workflowLink}`} href="/contact?service=workflow-design">
+        Talk through your team’s workflow
+      </Link>
     </section>
   );
 }

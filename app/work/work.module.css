@@ -1,55 +1,221 @@
 .index {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 22px;
-  margin-top: 12px;
-}
-
-.catalog {
-  background: var(--linen);
-  border-top: 1px solid var(--line);
-}
-
-.service {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 0 clamp(16px, 3vw, 32px);
+  padding-block: 9px;
   border-bottom: 1px solid var(--line);
 }
 
-.service > * { padding: clamp(18px, 3.4vw, 40px); }
+.feature,
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 10px clamp(26px, 5.5vw, 80px);
+}
 
-.service h2 {
-  font: 400 clamp(1.625rem, 3vw, 2.375rem)/1.1 var(--font-display);
+.feature {
+  align-items: start;
+  row-gap: 22px;
+  padding-block: clamp(24px, 4.2vw, 60px) clamp(28px, 4vw, 50px);
+}
+
+.offer { padding-top: clamp(0px, 1.8vw, 24px); }
+
+.workshopLabel {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 680;
+}
+
+.offer h1 {
+  margin-block: 12px 20px;
+  font-size: clamp(2.7rem, 4.85vw, 4.5rem);
+  line-height: 1;
   text-wrap: initial;
 }
 
-.service > div { background: var(--accent-tint); }
-.service p { max-width: 52ch; }
-.service :global(.text-link) { margin-top: 4px; }
-.service:focus-visible,
-.demoTeaser:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.offer h1 em { display: block; color: var(--accent); }
+.offer :global(.lede) { max-width: 37ch; }
+.offer :global(.button) { margin-top: 22px; }
+
+.workshopPhoto img {
+  width: 100%;
+  height: auto;
+}
+
+.workshopPhoto figcaption,
+.workshopSurveyNote {
+  margin-top: 8px;
+  font-size: .875rem;
+}
+
+.workshopPhoto figcaption { color: var(--ink-soft); }
+
+.workshopResults {
+  margin-top: 14px;
+  padding: clamp(13px, 2vw, 25px);
+  background: var(--feature-olive);
+  color: var(--white);
+}
+
+.workshopSurveyNote { color: var(--accent-tint); }
+
+.workshopMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid rgb(244 223 169 / 36%);
+}
+
+.workshopMetrics li { padding: 0 12px 12px 0; }
+
+.workshopMetrics li + li {
+  padding-inline-start: clamp(10px, 1.6vw, 20px);
+  border-inline-start: 1px solid rgb(244 223 169 / 36%);
+}
+
+.workshopMetrics strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--feature-gold);
+  font: 400 clamp(1.85rem, 3.45vw, 3.1rem)/1 var(--font-display);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.workshopMetrics span { display: block; font-size: .9rem; line-height: 1.45; }
+.workshopMetrics b { font-weight: 680; }
+
+.detail {
+  align-items: baseline;
+  padding-block: clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+}
+
+.workshopStory {
+  padding: clamp(20px, 3vw, 38px);
+  border-top: 0;
+  border-inline-start: 4px solid #986322;
+  background: color-mix(in srgb, var(--feature-gold) 32%, var(--paper));
+}
+
+.catalog, .examples { margin-block: clamp(32px, 5vw, 68px); }
+
+.sectionHeading {
+  margin-bottom: clamp(15px, 2vw, 25px);
+  font: 400 clamp(2.05rem, 3.5vw, 3.2rem)/1.07 var(--font-display);
+  letter-spacing: -.04em;
+}
+
+.serviceList {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--white);
+}
+
+.serviceRow { padding: clamp(18px, 2.65vw, 34px); }
+.serviceRow:first-child { border-top: 0; }
+
+.serviceRow h3 {
+  font: 400 clamp(1.5rem, 2.3vw, 2rem)/1.12 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+.serviceRow :global(.text-link) { color: var(--accent); }
+
+.start {
+  padding: clamp(22px, 3.4vw, 42px);
+  border-top: 0;
+  background: var(--accent-tint);
+}
+
+.start h2 {
+  color: var(--accent);
+  font: 700 1rem/1.3 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.start p {
+  max-width: 39ch;
+  font: 400 clamp(1.35rem, 2.45vw, 2rem)/1.25 var(--font-display);
+}
+
+.exampleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+
+.exampleGrid article { padding: clamp(18px, 2.65vw, 34px) clamp(18px, 3.5vw, 48px) clamp(18px, 2.65vw, 34px) 0; }
+
+.exampleGrid article + article {
+  padding-inline: clamp(18px, 3.5vw, 48px) 0;
+  border-inline-start: 1px solid var(--line);
+}
+
+.exampleGrid h3 {
+  max-width: 24ch;
+  margin-bottom: 7px;
+  font: 400 clamp(1.42rem, 2.2vw, 1.95rem)/1.15 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+.exampleGrid p { max-width: 41ch; color: var(--ink-soft); }
+
+.workshopStory h2 {
+  font: 400 clamp(1.6rem, 3vw, 2.35rem)/1.1 var(--font-display);
+  text-wrap: initial;
+}
+
+.detail p { max-width: 53ch; }
+.detail :global(.text-link) { margin-top: 4px; }
+
+.workshop:focus-visible,
+.workshopResults:focus-visible,
+.detail:focus-visible,
+.detail h2:focus-visible,
+.demoTeaser:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 
 .inlineLink {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
-.scope {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  align-items: baseline;
-  gap: 10px 0;
-  padding-block: clamp(28px, 5vw, 60px);
+.demoTeaser {
+  border-block: 1px solid var(--line);
+  background: var(--linen);
 }
-
-.scope > div { max-width: 58ch; color: var(--ink-soft); }
-.scope h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.demoTeaser { background: var(--linen); }
 .demoTeaser h2 { margin-block: 5px 8px; }
 .demoTeaser h2 + p { max-width: 48ch; color: var(--ink-soft); }
 
-@media (max-width: 700px) {
-  .service, .scope { grid-template-columns: 1fr; }
-  .service h2 { padding-block: 17px; }
+@media (max-width: 790px) {
+  .feature, .detail, .exampleGrid { grid-template-columns: 1fr; }
+  .offer { padding-top: 0; }
+
+  .exampleGrid article, .exampleGrid article + article { padding-inline: 0; }
+  .exampleGrid article + article {
+    border-top: 1px solid var(--line);
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 490px) {
+  .index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    padding-block: 3px;
+  }
+
+  .feature { padding-top: 20px; }
+  .offer h1 {
+    margin-block: 7px 11px;
+    font-size: clamp(2.3rem, 9.9vw, 3rem);
+  }
+  .offer :global(.button) { margin-top: 14px; }
 }

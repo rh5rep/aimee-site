@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../../components/site-shell";
-import { services } from "./services";
+import { services, workshopService } from "./services";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
@@ -11,16 +12,12 @@ export const metadata: Metadata = {
 
 const workExamples = [
   {
-    title: "Rehearsing a draft review",
-    description: "In a rehearsal for our writing workshop, we read a draft from several angles and asked what readers would take away, which claims needed stronger evidence, and which edits might change the author’s meaning.",
-  },
-  {
     title: "Reviewing an annual report",
-    description: "In a one-on-one session, Max and a researcher reviewed edits to a section of an annual report. They spotted links the report couldn’t include and used last year’s files to draft a checklist for the next cycle.",
+    description: "Max and a researcher caught unusable links in a grant report and drafted a checklist from last year’s files.",
   },
   {
     title: "Planning a folder structure",
-    description: "We reviewed a proposed structure for older project files, using a folder that already worked for the person as a guide.",
+    description: "We used a folder that already worked well to review a proposed structure for older files.",
   },
 ];
 
@@ -30,52 +27,86 @@ export default function WorkPage() {
       <SiteHeader activePath="/work" />
       <main id="main" tabIndex={-1}>
         <div className="container">
-          <header className="page-intro">
-            <h1>What can we <em>help you do?</em></h1>
-            <p className="lede">
-              Bring a skill your team wants to learn or a task you want to make easier.
-              We’ll talk through what would help and where to start.
-            </p>
-            <nav className={styles.index} aria-label="Jump to a service">
-              {services.map((service) => (
-                <a className="text-link" key={service.id} href={`#${service.id}`}>{service.indexLabel}</a>
-              ))}
-            </nav>
-          </header>
-          <div className={styles.catalog}>
+          <nav className={styles.index} aria-label="Jump to a service">
             {services.map((service) => (
-              <section className={styles.service} key={service.id} id={service.id} aria-labelledby={`${service.id}-title`} tabIndex={-1}>
-                <h2 id={`${service.id}-title`}>{service.title}</h2>
-                <div>
-                  <p>{service.description}</p>
-                  {service.id === "workshops" && (
-                    <p>Attending at Einstein? See the <Link className={styles.inlineLink} href="/workshop">Einstein workshop details</Link>.</p>
-                  )}
-                  {service.id === "workflow-design" && (
-                    <p>If that step holds up, we can <a className={styles.inlineLink} href="#implementation">scope an implementation</a>.</p>
-                  )}
-                  <Link className="text-link" href={`/contact?service=${service.id}`}>{service.contactLabel}</Link>
-                </div>
-              </section>
+              <a className="text-link" key={service.id} href={`#${service.id}`}>{service.indexLabel}</a>
             ))}
-          </div>
-          <section className={styles.scope} aria-labelledby="how-we-start">
-            <h2 className="section-title" id="how-we-start" tabIndex={-1}>How we’d start</h2>
+          </nav>
+          <section className={styles.workshop} id={workshopService.id} aria-labelledby="workshops-title" tabIndex={-1}>
+            <div className={styles.feature}>
+              <div className={styles.offer}>
+                <p className={styles.workshopLabel}>{workshopService.title}</p>
+                <h1 id="workshops-title">Bring one task. <em>Take home a method.</em></h1>
+                <p className="lede">{workshopService.description}</p>
+                <Link className="button" href="/contact?service=workshops">{workshopService.contactLabel}</Link>
+              </div>
+              <div>
+                <figure className={styles.workshopPhoto}>
+                  <Image
+                    src="/images/max-teaching-workshop.webp"
+                    alt="Max gestures toward a projected figure while teaching a research workshop"
+                    width={1184}
+                    height={710}
+                    loading="eager"
+                  />
+                  <figcaption>Max teaching at a research workshop.</figcaption>
+                </figure>
+                <section className={styles.workshopResults} id="workshop-results" aria-label="Workshop survey highlights" tabIndex={-1}>
+                  <ul className={styles.workshopMetrics}>
+                    <li>
+                      <strong>10 of 11</strong>
+                      <span>exit respondents rated the approach <b>very useful</b> for their research.</span>
+                    </li>
+                    <li>
+                      <strong>11 of 11</strong>
+                      <span>matched surveys showed <b>higher self-rated confidence</b> in at least one skill at exit.</span>
+                    </li>
+                  </ul>
+                  <p className={styles.workshopSurveyNote}>Across two workshops, 11 of 15 opening surveys had a matching exit.</p>
+                </section>
+              </div>
+            </div>
+            <section className={`${styles.detail} ${styles.workshopStory}`} aria-labelledby="workshop-story-title">
+              <h2 id="workshop-story-title">What we did in the room</h2>
+              <div>
+                <p>We used AI to flag a missing control in a sample experiment plan. In the writing workshop, we checked AI feedback against the evidence. Written feedback praised the practical tips and thoughtful answers.</p>
+                <Link className="text-link" href="/demos#draft-review">See a fictional draft review</Link>
+              </div>
+            </section>
+          </section>
+          <section className={styles.catalog} aria-labelledby="catalog-title">
+            <h2 className={styles.sectionHeading} id="catalog-title">Coaching and workflows</h2>
+            <div className={styles.serviceList}>
+              {services.filter((service) => service.id !== workshopService.id).map((service) => (
+                <section className={`${styles.detail} ${styles.serviceRow}`} key={service.id} id={service.id} aria-labelledby={`${service.id}-title`} tabIndex={-1}>
+                  <h3 id={`${service.id}-title`}>{service.title}</h3>
+                  <div>
+                    <p>{service.description}</p>
+                    {service.id === "workflow-design" && (
+                      <p>If it holds up, we can <a className={styles.inlineLink} href="#implementation">scope an implementation</a>.</p>
+                    )}
+                    <Link className="text-link" href={`/contact?service=${service.id}`}>{service.contactLabel}</Link>
+                  </div>
+                </section>
+              ))}
+            </div>
+          </section>
+          <section className={`${styles.detail} ${styles.start}`} aria-labelledby="how-we-start">
+            <h2 id="how-we-start" tabIndex={-1}>How we’d start</h2>
             <div>
-              <p>Show us one task the way you do it today, including where it gets stuck. We’ll agree on what a useful result would look like, what you can share, and who should take part.</p>
-              <p>We make a first pass together and check it against the source. Then you try the same checks on a fresh example. That tells us what your team can reuse and where it still needs help.</p>
+              <p>Show us the task and where it gets stuck. We’ll agree on a useful result, what you can share, and who should take part.</p>
             </div>
           </section>
         </div>
 
-        <section className="container" id="examples" aria-labelledby="examples-title">
-          <h2 className="section-title work-examples-title" id="examples-title">Examples from our work</h2>
-          <div className="service-list">
+        <section className={`container ${styles.examples}`} id="examples" aria-labelledby="examples-title">
+          <h2 className={styles.sectionHeading} id="examples-title">Examples from our work</h2>
+          <div className={styles.exampleGrid}>
             {workExamples.map((example) => (
-              <div className="work-example" key={example.title}>
+              <article key={example.title}>
                 <h3>{example.title}</h3>
                 <p>{example.description}</p>
-              </div>
+              </article>
             ))}
           </div>
         </section>
@@ -85,7 +116,7 @@ export default function WorkPage() {
             <div>
               <p className="meta">Fictional workflow example</p>
               <h2 id="example-title">The Friday Report</h2>
-              <p>See how a team checks the totals and confirms who owns an open request before sending an AI-drafted report.</p>
+              <p>Check the totals and find out what’s missing before sending the update.</p>
             </div>
             <Link className="text-link" href="/demos#try-report">Try the source check</Link>
           </div>

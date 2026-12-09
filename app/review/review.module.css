@@ -10,11 +10,18 @@
   min-width: 0;
   padding: clamp(16px, 3vw, 28px);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--tool-radius);
 }
 
-.editor { background: var(--white); }
-.result { background: var(--linen); }
+.editor {
+  border-top: 3px solid var(--accent);
+  background: var(--white);
+}
+
+.result {
+  border-top: 3px solid #986322;
+  background: var(--linen);
+}
 
 .fields {
   min-width: 0;
@@ -36,7 +43,7 @@
 .editor h2,
 .result h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.9vw, 2.125rem);
+  font-size: clamp(1.65rem, 2.9vw, 2.325rem);
   font-weight: 400;
   text-wrap: initial;
 }
@@ -63,7 +70,6 @@
   margin: 4px 0 0;
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--ink-soft) 60%, var(--line));
-  border-radius: 3px;
   background: var(--paper);
   font: inherit;
   color: var(--ink);
@@ -161,7 +167,6 @@
   min-height: 44px;
   padding: 5px 11px;
   border: 1px solid var(--line);
-  border-radius: 3px;
   background: var(--white);
   color: var(--accent);
   font-size: .8125rem;
@@ -174,23 +179,24 @@
 
 .finding {
   border: 1px solid var(--line);
-  border-radius: 4px;
   background: var(--white);
   overflow-wrap: anywhere;
 }
 
-.passage { padding: 16px; }
+.passage {
+  padding: clamp(16px, 2.5vw, 28px);
+  background: color-mix(in srgb, var(--feature-gold) 25%, var(--white));
+}
 
 .passage p {
   margin-top: 7px;
   color: var(--ink-soft);
-  font-family: var(--font-display);
-  line-height: 1.5;
+  font: 400 clamp(1.2rem, 2vw, 1.5rem)/1.38 var(--font-display);
   white-space: pre-wrap;
 }
 
 .passage mark {
-  background: var(--accent-tint);
+  background: var(--feature-gold);
   color: var(--ink);
   text-decoration: underline dotted;
   text-underline-offset: 4px;
@@ -220,7 +226,12 @@
   color: var(--ink);
 }
 
-.question { margin-top: 16px; }
+.question {
+  margin-top: 16px;
+  border-top: 0;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-tint);
+}
 
 @media (max-width: 760px) {
   .workspace { grid-template-columns: 1fr; }

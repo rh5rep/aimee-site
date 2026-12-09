@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { draftLimits, paragraphs, quickReview, reviewPath, sampleInput, sampleReview, type DraftReview, type ReviewInput } from "../../lib/draft-review";
 import styles from "./review.module.css";
@@ -14,7 +14,7 @@ export function DraftReviewerEntry() {
   return <DraftReviewer key={showSample ? "writing" : "own-draft"} showSample={showSample} />;
 }
 
-export function DraftReviewer({ showSample = false }: { showSample?: boolean }) {
+function DraftReviewer({ showSample = false }: { showSample?: boolean }) {
   const [input, setInput] = useState<ReviewInput>(showSample ? sampleInput : emptyInput);
   const [result, setResult] = useState<Result | null>(showSample ? { mode: "sample", input: sampleInput, review: sampleReview } : null);
   const [selected, setSelected] = useState(0);
@@ -47,13 +47,6 @@ export function DraftReviewer({ showSample = false }: { showSample?: boolean }) 
   function showReview(mode: Result["mode"], review: DraftReview, reviewed: ReviewInput) {
     setSelected(0);
     setResult({ mode, input: reviewed, review });
-  }
-
-  function loadSample() {
-    setInput(sampleInput);
-    setError("");
-    setFileName("");
-    showReview("sample", sampleReview, sampleInput);
   }
 
   async function loadFile(event: ChangeEvent<HTMLInputElement>) {
@@ -89,17 +82,11 @@ export function DraftReviewer({ showSample = false }: { showSample?: boolean }) 
     showReview("quick", quickReview(input.draft), input);
   }
 
-  async function reviewDraft(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy || !input.draft.trim()) return;
-    if (!liveAvailable) {
-      runQuickChecks();
-      return;
-    }
+  async function runLiveReview() {
+    if (busy || !liveAvailable || !input.draft.trim()) return;
 
     setBusy(true);
     setError("");
-    setResult(null);
     try {
       const response = await fetch(reviewPath, {
         method: "POST",
@@ -126,15 +113,22 @@ export function DraftReviewer({ showSample = false }: { showSample?: boolean }) 
 
   return (
     <div className={styles.workspace}>
-      <form className={styles.editor} onSubmit={reviewDraft}>
+      <form className={styles.editor} onSubmit={(event) => {
+        event.preventDefault();
+        runQuickChecks();
+      }}>
         <fieldset disabled={busy} className={styles.fields}>
           <div className={styles.editorHeading}>
             <h2>Your draft</h2>
-            <button className="text-link" type="button" onClick={loadSample}>Try the sample</button>
+            {!showSample && (
+              <a className="text-link" href="/review?sample=writing#review-result-title" target="_blank" rel="noopener">
+                Open sample in a new tab
+              </a>
+            )}
           </div>
           <p className={styles.inputNote} id="review-mode-note">
             {liveAvailable
-              ? "Quick checks stay in your browser. Choosing Run AI review sends your draft, goal, and source notes to Claude. Use material you’re allowed to share."
+              ? "Quick checks stay in your browser. “Send draft to Claude” sends your draft, goal, and source notes to Claude. Use material you’re allowed to share."
               : "Quick checks run in your browser and flag wordiness and claims to verify. Live AI review is unavailable here."}
           </p>
           <label htmlFor="review-draft">Draft text</label>
@@ -179,11 +173,11 @@ export function DraftReviewer({ showSample = false }: { showSample?: boolean }) 
           )}
           <div className={styles.actions}>
             <button className="button" type="submit" disabled={!input.draft.trim()}>
-              {busy ? "Working…" : liveAvailable ? "Run AI review" : "Run quick checks"}
+              Run quick checks
             </button>
             {liveAvailable && (
-              <button className="text-link" type="button" onClick={runQuickChecks} disabled={!input.draft.trim()}>
-                Run quick checks
+              <button className="text-link" type="button" onClick={runLiveReview} disabled={!input.draft.trim()}>
+                Send draft to Claude
               </button>
             )}
           </div>
@@ -241,7 +235,7 @@ export function DraftReviewer({ showSample = false }: { showSample?: boolean }) 
           </>
         ) : (
           <p className={styles.note} role="status">
-            {busy ? "Working on your draft…" : "Run a review to see highlighted text and a reason for each suggestion."}
+            {busy ? "Working on your draft…" : "Run quick checks to see text worth a second look."}
           </p>
         )}
       </section>

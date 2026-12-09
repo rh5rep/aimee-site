@@ -126,158 +126,166 @@ export function WorkflowStory() {
 
   return (
     <div className={styles.story} role="group" aria-label="The Friday Report exercise and film">
-      <div
-        ref={stage}
-        className={styles.stage}
-        id="friday-report"
-        tabIndex={-1}
-        role="group"
-        aria-label="The Friday Report film"
-        data-scene={scene.id}
-        data-replied={replied}
-        data-sent={checking && reportSent}
-        style={{
-          "--scene-start": `${sceneStart}ms`,
-          "--opening-blend": `${openingBlend}ms`,
-          "--reply-delay": `${replyDelay}ms`,
-          "--send-delay": `${sendDelay}ms`,
-          "--source-delay": `${sourceDelay}ms`,
-          "--refresh-delay": `${refreshDelay}ms`,
-        } as CSSProperties}
-      >
-        <Image
-          className={styles.photo}
-          src="/images/friday-workflow-stage.jpg"
-          alt=""
-          fill
-          sizes="(max-width: 1080px) 90vw, 970px"
-        />
-        <div className={styles.art}>
-          {position < cues.rule.startMs + openingBlend && (
-            <div className={styles.opening} aria-hidden={scene.id !== "today"}>
-              <p className={styles.stageLabel}>Friday, 4:45 p.m.</p>
-              <p className={styles.stageHeadline}>One last <em>thing.</em></p>
-              <div className={`${styles.note} ${styles.tracker}`}>
-                <p>Friday tracker</p>
-                <p>{reportStatus.excerpt}</p>
-              </div>
-              <div className={`${styles.note} ${styles.handoff}`}>
-                <p>Friday handoff</p>
-                <p>{reportFollowUp.excerpt}</p>
-              </div>
-            </div>
-          )}
-
-          {scene.id === "rule" && (
-            <dl className={styles.conversation}>
-              <div><dt>Max + Rami</dt><dd>“What do you do when a name is missing?”</dd></div>
-              <div><dt>Team lead</dt><dd>“Flag it for me. I’ll ask who’s taking it.”</dd></div>
-            </dl>
-          )}
-
-          {(scene.id === "draft" || checking || reusing) && (
-            <div className={styles.workflowStage}>
-              <div className={styles.workflowIntro} key={scene.id}>
-                {reusing && <p className={styles.stageLabel}>Next Friday</p>}
-                <p className={styles.workflowHeadline}>
-                  {scene.id === "draft" && <>Pull the totals. <em>Flag the gap.</em></>}
-                  {checking && !replied && <>Who’s taking <em>request #42?</em></>}
-                  {checking && replied && (reportSent ? <>Update <em>sent.</em></> : <>Maya’s <em>got it.</em></>)}
-                  {reusing && <>Fresh notes. <em>Same workflow.</em></>}
-                </p>
-              </div>
-              <div className={styles.workflow}>
-                <dl className={styles.inputs}>
-                  <div className={styles.trackerInput}>
-                    <dt>Tracker</dt>
-                    <dd className={freshSources ? styles.freshSource : undefined}>{sourceWeek.closed} closed · {sourceWeek.open} open</dd>
-                  </div>
-                  <div className={showReply ? styles.handoffReply : undefined}>
-                    <dt>{showReply ? "Maya" : "Handoff"}</dt>
-                    <dd className={freshSources ? styles.freshSource : undefined}>
-                      {showReply ? "“I’ll take it.”" : freshSources ? "Owners listed" : `#${firstFriday.request} open`}
-                    </dd>
-                  </div>
-                </dl>
-                <div className={styles.connector} aria-hidden="true"><span /></div>
-                <div className={styles.sheet}>
-                  <div className={styles.sheetHeader}>
-                    <p className={styles.documentLabel}>{showingLastWeek ? "Last Friday’s update" : "Weekly update"}</p>
-                    {reportSent && <span className={styles.sent}>Sent</span>}
-                  </div>
-                  {scene.id === "draft" ? (
-                    <dl className={styles.draftLines}>
-                      <div><dt>{reportWeek.closed} closed · {reportWeek.open} open</dt><dd>Tracker</dd></div>
-                      <div className={styles.gap}><dt>Request #{firstFriday.request}</dt><dd>Owner missing</dd></div>
-                    </dl>
-                  ) : (
-                    <dl className={styles.checks}>
-                      <div className={reusing ? (refreshed ? styles.freshCount : undefined) : styles.matched}>
-                        <dt>{reportWeek.closed} closed · {reportWeek.open} open</dt>
-                        <dd>{refreshed ? "Check tracker" : <><span aria-hidden="true">✓</span> Matches tracker</>}</dd>
-                      </div>
-                      <div className={ownerConfirmed ? styles.confirmed : refreshed ? styles.open : styles.gap}>
-                        <dt>{refreshed ? "Team review" : `Request #${firstFriday.request}`}</dt>
-                        <dd>{refreshed ? "Before sending" : ownerConfirmed ? "Maya confirmed" : "Owner missing"}</dd>
-                      </div>
-                    </dl>
-                  )}
+      <div className={styles.filmPanel} id="friday-report" tabIndex={-1} role="group" aria-label="The Friday Report film">
+        <audio ref={voiceover} src="/audio/friday-report-voiceover.mp3" preload="none" onError={disableVoiceover} />
+        <div className={styles.transport} role="group" aria-label="Playback">
+          <button type="button" className={styles.play} onClick={togglePlayback}>
+            <span aria-hidden="true" className={styles.playIcon}>
+              {playing ? "Ⅱ" : ended ? "↻" : "▶"}
+            </span>
+            {playLabel}
+          </button>
+          <button
+            type="button"
+            className={styles.sound}
+            aria-pressed={soundEnabled}
+            disabled={audioUnavailable}
+            onClick={toggleSound}
+          >
+            Voiceover <span aria-hidden="true">{soundEnabled ? "On" : "Off"}</span>
+          </button>
+          <input
+            className={styles.timeline}
+            type="range"
+            aria-label="Playback position"
+            aria-valuetext={`${timestamp(position)} of ${timestamp(duration)}`}
+            value={position}
+            min={0}
+            max={duration}
+            step={100}
+            onChange={(event) => seek(event.currentTarget.valueAsNumber)}
+          />
+          <span className={styles.time} aria-hidden="true">{timestamp(position)} / {timestamp(duration)}</span>
+        </div>
+        {audioUnavailable && <p className={styles.audioStatus} role="status">Voiceover is unavailable. You can still follow the captions or read the transcript.</p>}
+        <div
+          ref={stage}
+          className={styles.stage}
+          data-scene={scene.id}
+          data-replied={replied}
+          data-sent={checking && reportSent}
+          style={{
+            "--scene-start": `${sceneStart}ms`,
+            "--opening-blend": `${openingBlend}ms`,
+            "--reply-delay": `${replyDelay}ms`,
+            "--send-delay": `${sendDelay}ms`,
+            "--source-delay": `${sourceDelay}ms`,
+            "--refresh-delay": `${refreshDelay}ms`,
+          } as CSSProperties}
+        >
+          <Image
+            className={styles.photo}
+            src="/images/friday-workflow-stage.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 1080px) 90vw, 970px"
+          />
+          <div className={styles.art}>
+            {position < cues.rule.startMs + openingBlend && (
+              <div className={styles.opening} aria-hidden={scene.id !== "today"}>
+                <p className={styles.stageLabel}>Friday, 4:45 p.m.</p>
+                <p className={styles.stageHeadline}>One last <em>thing.</em></p>
+                <div className={`${styles.note} ${styles.tracker}`}>
+                  <p>Friday tracker</p>
+                  <p>{reportStatus.excerpt}</p>
+                </div>
+                <div className={`${styles.note} ${styles.handoff}`}>
+                  <p>Friday handoff</p>
+                  <p>{reportFollowUp.excerpt}</p>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      </div>
+            )}
 
-      <audio ref={voiceover} src="/audio/friday-report-voiceover.mp3" preload="none" onError={disableVoiceover} />
-      <div className={styles.transport} role="group" aria-label="Playback">
-        <button type="button" className={styles.play} onClick={togglePlayback}>
-          <span aria-hidden="true" className={styles.playIcon}>
-            {playing ? "Ⅱ" : ended ? "↻" : "▶"}
-          </span>
-          {playLabel}
-        </button>
-        <input
-          className={styles.timeline}
-          type="range"
-          aria-label="Playback position"
-          aria-valuetext={`${timestamp(position)} of ${timestamp(duration)}`}
-          value={position}
-          min={0}
-          max={duration}
-          step={100}
-          onChange={(event) => seek(event.currentTarget.valueAsNumber)}
-        />
-        <span className={styles.time} aria-hidden="true">{timestamp(position)} / {timestamp(duration)}</span>
-        <button
-          type="button"
-          className={styles.sound}
-          aria-pressed={soundEnabled}
-          disabled={audioUnavailable}
-          onClick={toggleSound}
-        >
-          Voiceover <span aria-hidden="true">{soundEnabled ? "On" : "Off"}</span>
-        </button>
-      </div>
-      {audioUnavailable && <p className={styles.audioStatus} role="status">Voiceover is unavailable. You can still follow the captions.</p>}
+            {scene.id === "rule" && (
+              <dl className={styles.conversation}>
+                <div><dt>Max + Rami</dt><dd>“What do you do when a name is missing?”</dd></div>
+                <div><dt>Team lead</dt><dd>“Flag it for me. I’ll ask who’s taking it.”</dd></div>
+              </dl>
+            )}
 
-      <div className={styles.filmDetails}>
-        <div className={styles.caption} aria-live={playing ? "off" : "polite"} aria-atomic="true">
-          <h2>{captionTitle}</h2>
-          <p>{caption.text}</p>
+            {(scene.id === "draft" || checking || reusing) && (
+              <div className={styles.workflowStage}>
+                <div className={styles.workflowIntro} key={scene.id}>
+                  {reusing && <p className={styles.stageLabel}>Next Friday</p>}
+                  <p className={styles.workflowHeadline}>
+                    {scene.id === "draft" && <>Pull the totals. <em>Flag the gap.</em></>}
+                    {checking && !replied && <>Who’s taking <em>request #42?</em></>}
+                    {checking && replied && (reportSent ? <>Update <em>sent.</em></> : <>Maya’s <em>got it.</em></>)}
+                    {reusing && <>Fresh notes. <em>Same workflow.</em></>}
+                  </p>
+                </div>
+                <div className={styles.workflow}>
+                  <dl className={styles.inputs}>
+                    <div className={styles.trackerInput}>
+                      <dt>Tracker</dt>
+                      <dd className={freshSources ? styles.freshSource : undefined}>{sourceWeek.closed} closed · {sourceWeek.open} open</dd>
+                    </div>
+                    <div className={showReply ? styles.handoffReply : undefined}>
+                      <dt>{showReply ? "Maya" : "Handoff"}</dt>
+                      <dd className={freshSources ? styles.freshSource : undefined}>
+                        {showReply ? "“I’ll take it.”" : freshSources ? "Owners listed" : `#${firstFriday.request} open`}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className={styles.connector} aria-hidden="true"><span /></div>
+                  <div className={styles.sheet}>
+                    <div className={styles.sheetHeader}>
+                      <p className={styles.documentLabel}>{showingLastWeek ? "Last Friday’s update" : "Weekly update"}</p>
+                      {reportSent && <span className={styles.sent}>Sent</span>}
+                    </div>
+                    {scene.id === "draft" ? (
+                      <dl className={styles.draftLines}>
+                        <div><dt>{reportWeek.closed} closed · {reportWeek.open} open</dt><dd>Tracker</dd></div>
+                        <div className={styles.gap}><dt>Request #{firstFriday.request}</dt><dd>Owner missing</dd></div>
+                      </dl>
+                    ) : (
+                      <dl className={styles.checks}>
+                        <div className={reusing ? (refreshed ? styles.freshCount : undefined) : styles.matched}>
+                          <dt>{reportWeek.closed} closed · {reportWeek.open} open</dt>
+                          <dd>{refreshed ? "Check tracker" : <><span aria-hidden="true">✓</span> Matches tracker</>}</dd>
+                        </div>
+                        <div className={ownerConfirmed ? styles.confirmed : refreshed ? styles.open : styles.gap}>
+                          <dt>{refreshed ? "Team review" : `Request #${firstFriday.request}`}</dt>
+                          <dd>{refreshed ? "Before sending" : ownerConfirmed ? "Maya confirmed" : "Owner missing"}</dd>
+                        </div>
+                      </dl>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-        <div className={styles.chapters} role="group" aria-label="Scenes">
-          {scenes.map((chapter) => (
-            <button
-              key={chapter.id}
-              type="button"
-              aria-current={scene.id === chapter.id ? "step" : undefined}
-              onClick={() => seek(chapter.cue.startMs + chapter.preview)}
-            >
-              {chapter.label}
-            </button>
-          ))}
+
+        <div className={styles.filmDetails}>
+          <div className={styles.caption} aria-live={playing ? "off" : "polite"} aria-atomic="true">
+            <h2>{captionTitle}</h2>
+            <p>{caption.text}</p>
+          </div>
+          <div className={styles.chapters} role="group" aria-label="Scenes">
+            {scenes.map((chapter) => (
+              <button
+                key={chapter.id}
+                type="button"
+                aria-current={scene.id === chapter.id ? "step" : undefined}
+                onClick={() => seek(chapter.cue.startMs + chapter.preview)}
+              >
+                {chapter.label}
+              </button>
+            ))}
+          </div>
         </div>
+        <details className={styles.transcript}>
+          <summary>Read the transcript</summary>
+          <ol role="list">
+            {Object.values(cues).map((cue) => (
+              <li key={cue.startMs}>
+                <span className={styles.time}>{timestamp(cue.startMs)}</span>
+                <span>{cue.text}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
       </div>
       <ReportWalkthrough onSourceOpen={pausePlayback} />
     </div>

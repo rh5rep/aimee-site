@@ -21,7 +21,7 @@ Public page copy lives in `app/`; the shared navigation, footer, and current con
 
 The unlinked `/milestones` page is a public founder snapshot. Its three proposed goals are summarized in `app/milestones/data.ts`, without private source files. A slider lets visitors explore them; the dated progress line is derived only from `reachedOn` values. The first goal currently shows “reported Oct 20” and no confirmed completion date. Update the private goal or decision record first, then edit the public dates and copy here. This route has `noindex`, but anyone with the URL can view it.
 
-The `/workshop` route is the stable destination for the flyer or QR code. It uses neutral Max + Rami wording while the business name is unsettled. Its dates, times, and topics follow the current workshop flyer. Confirm the rooms with the organizer before adding them. Registration remains pending until the organizer provides a link. When the organizer approves a registration link, set `NEXT_PUBLIC_WORKSHOP_REGISTRATION_URL` in Netlify and trigger a new build. Preserve this route after printing a QR code.
+The `/workshop` route is the stable destination for the December 2026 flyer and QR code. It keeps the session topics and setup guide available for attendees.
 
 ## Visual identity
 

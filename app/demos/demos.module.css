@@ -1,37 +1,43 @@
 .intro:global(.page-intro) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   align-items: start;
-  gap: 12px clamp(24px, 5vw, 68px);
+  gap: clamp(16px, 2vw, 26px) clamp(24px, 6vw, 88px);
   max-width: none;
-  padding-block: clamp(35px, 4.1vw, 59px) clamp(21px, 2.8vw, 35px);
+  padding-block: clamp(28px, 5vw, 68px) clamp(16px, 2vw, 24px);
 }
 
 .intro h1 { margin-bottom: 0; }
 .setup { max-width: 50ch; margin-top: 10px; color: var(--ink-soft); }
 .filmLabel { margin-bottom: 8px; }
-.film { max-width: 1000px; margin-inline: auto; }
 
-.draftReview {
-  padding-bottom: clamp(24px, 4vw, 56px);
-  padding-top: clamp(24px, 4vw, 52px);
+.exampleLinks {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 3vw, 32px);
   border-top: 1px solid var(--line);
+  padding-top: 3px;
 }
+
+.film { margin-bottom: clamp(32px, 5vw, 64px); }
+.draftReview:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.draftReview { padding-bottom: clamp(28px, 5vw, 62px); }
 
 .draftReview h2 {
   margin-block: 6px clamp(16px, 2vw, 26px);
-  font-family: var(--font-display);
-  font-size: clamp(1.9375rem, 3.1vw, 2.75rem);
-  font-weight: 400;
+  font: 400 clamp(2.15rem, 3.6vw, 3.35rem)/1.07 var(--font-display);
   text-wrap: initial;
 }
 
-.draftReview :global(.text-link) { margin-top: 8px; }
+.draftReview :global(.text-link) { margin-top: 10px; }
 
 .reviewComparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
   background: var(--white);
 }
 
@@ -39,32 +45,37 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 12px;
-  padding: clamp(17px, 3vw, 34px);
+  padding: clamp(18px, 3vw, 36px);
 }
 
 .reviewPage + .reviewPage {
   border-inline-start: 1px solid var(--line);
-  background: var(--accent-tint);
+  background: color-mix(in srgb, var(--accent-tint) 64%, var(--white));
 }
 
 .reviewPage h3 {
   color: var(--accent);
   font-size: .875rem;
+  font-weight: 730;
   letter-spacing: 0;
 }
 
 .reviewPage blockquote {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  line-height: 1.33;
+  font: 400 clamp(1.35rem, 2.55vw, 1.875rem)/1.26 var(--font-display);
 }
 
 .reviewPage mark {
-  background: var(--accent-tint);
+  background: none;
   color: inherit;
   text-decoration: underline dotted;
   text-underline-offset: 4px;
+}
+
+.reviewPage .supported {
+  background: var(--accent-tint);
+  color: var(--accent-hover);
+  text-decoration: none;
 }
 
 .reviewPage p {
@@ -77,6 +88,13 @@
   display: block;
   margin-bottom: 4px;
   color: var(--ink);
+}
+
+.contact {
+  margin-bottom: clamp(26px, 5vw, 64px);
+  padding-inline: clamp(20px, 3vw, 42px);
+  background: var(--linen);
+  border-inline-start: 3px solid var(--accent);
 }
 
 @media (max-width: 720px) {
